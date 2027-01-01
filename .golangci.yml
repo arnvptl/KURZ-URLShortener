@@ -1,0 +1,35 @@
+# golangci-lint v2 configuration.
+# Run with: golangci-lint run ./...
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - errorlint
+    - govet
+    - ineffassign
+    - misspell
+    - staticcheck
+    - unconvert
+    - unused
+  settings:
+    govet:
+      enable-all: true
+      disable:
+        # fieldalignment is noisy for config/response structs and not a bug.
+        - fieldalignment
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      # Tests intentionally ignore some returns on fakes and fixtures.
+      - path: _test\.go
+        linters:
+          - errcheck
+
+formatters:
+  enable:
+    - gofmt
+  exclusions:
+    generated: lax

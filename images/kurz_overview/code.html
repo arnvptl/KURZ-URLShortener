@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KURZ — Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#F7F6F2',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B0B0B',
+        'on-surface-variant': '#6E6A63',
+        'ink': '#0B0B0B',
+        'on-ink': '#FFFFFF',
+        'primary': '#0B0B0B',
+        'on-primary': '#FFFFFF',
+        'signal': '#E5261F',
+        'hairline': '#D8D5CE',
+        'outline-strong': '#0B0B0B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'metric': ['"Inter Tight"', 'sans-serif'],
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter Tight"', 'sans-serif'],
+        'label': ['"Inter Tight"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'metric-xl': ['64px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'metric-lg': ['56px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'metric-lg-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg': ['36px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '1.25', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '1.3', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '1.45', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
+        'label-micro': ['12px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-paper text-on-surface font-body min-h-[1024px] antialiased">
+  <div class="w-full max-w-screen-2xl mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b-2 border-outline-strong">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#overview" class="font-display text-title-lg font-bold tracking-tight text-on-surface uppercase">KURZ.</a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="#overview" aria-current="page" class="font-title text-title-md text-on-surface border-b-2 border-signal pb-gutter-xs">Overview</a>
+          <a href="#links" class="font-body text-body-md text-on-surface-variant hover:text-on-surface pb-gutter-xs transition-colors duration-state-change ease-state-change">Links</a>
+          <a href="#limits" class="font-body text-body-md text-on-surface-variant hover:text-on-surface pb-gutter-xs transition-colors duration-state-change ease-state-change">Limits</a>
+          <a href="#analytics" class="font-body text-body-md text-on-surface-variant hover:text-on-surface pb-gutter-xs transition-colors duration-state-change ease-state-change">Analytics</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs border border-outline-strong bg-surface rounded-sm font-mono text-mono-xs text-on-surface uppercase">
+          <span class="w-2 h-2 bg-signal inline-block" aria-hidden="true"></span>
+          PROD
+        </span>
+        <div aria-label="User profile AK" class="w-8 h-8 rounded-full border border-outline-strong bg-surface text-on-surface flex items-center justify-center font-label text-label-micro">
+          AK
+        </div>
+      </div>
+    </header>
+
+    <!-- 12-Column Modular Bento Grid -->
+    <main class="grid grid-cols-12 gap-gutter-md items-stretch">
+
+      <!-- Tile A: Primary Hero (2x2, Solid Black) -->
+      <section aria-labelledby="shorten-heading" data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="col-span-12 lg:col-span-5 lg:row-span-2 bg-ink text-on-ink border border-outline-strong rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-micro uppercase text-hairline" data-design-text-token="label-micro">00 / EDGE ROUTER</span>
+          <h1 id="shorten-heading" class="font-display text-display-lg text-on-ink" data-design-text-token="display-lg">Shorten a link.</h1>
+        </div>
+
+        <form id="shorten-form" class="flex flex-col gap-gutter-md">
+          <div class="bg-surface text-on-surface border border-surface rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
+            <label for="destination-url" class="sr-only">Destination URL</label>
+            <input id="destination-url" type="url" placeholder="https://example.com/very/long/path" class="w-full bg-surface text-on-surface placeholder:text-on-surface-variant font-mono text-mono-md px-gutter-sm py-gutter-sm border-0 border-b border-hairline focus:border-outline-strong focus:ring-0">
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+              <label for="alias-input" class="sr-only">Alias (optional)</label>
+              <input id="alias-input" type="text" placeholder="Alias (optional)" class="flex-1 min-w-0 bg-surface text-on-surface placeholder:text-on-surface-variant font-mono text-mono-sm px-gutter-sm py-gutter-xs border border-hairline rounded-sm focus:border-outline-strong focus:ring-0">
+              <label for="ttl-select" class="sr-only">TTL</label>
+              <select id="ttl-select" class="bg-paper text-on-surface font-mono text-mono-sm px-gutter-sm py-gutter-xs border border-hairline rounded-sm focus:border-outline-strong focus:ring-0">
+                <option value="7d" selected>7 days</option>
+                <option value="24h">24 hours</option>
+                <option value="30d">30 days</option>
+                <option value="never">No expiry</option>
+              </select>
+              <button type="submit" data-component-id="button-primary-inverted" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-ink text-on-ink font-title text-title-md rounded-sm border border-outline-strong hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="title-md">Create link</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="pt-gutter-md border-t border-on-surface-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="short-result" class="font-mono text-mono-md text-on-ink" data-design-text-token="mono-md">krz/Ab3xY9z</span>
+            <button id="copy-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Copy short link" class="inline-flex items-center justify-center w-7 h-7 bg-transparent text-on-ink border border-on-surface-variant rounded-sm hover:border-on-ink transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1"></rect>
+                <path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+              </svg>
+            </button>
+          </div>
+          <span id="copy-status" class="font-mono text-mono-xs text-hairline uppercase" data-design-text-token="mono-xs">ready</span>
+        </div>
+      </section>
+
+      <!-- Tile B: 1x1 Stat — REDIRECTS / 24H -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-micro uppercase text-on-surface-variant" data-design-text-token="label-micro">REDIRECTS / 24H</span>
+        </header>
+        <div>
+          <p class="font-metric text-metric-lg text-on-surface tabular-nums" data-design-text-token="metric-lg">1,284,930</p>
+        </div>
+        <footer class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 bg-signal inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">+4.2%</span>
+        </footer>
+      </article>
+
+      <!-- Tile C: 1x1 Stat — CACHE HIT RATE -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-6 md:col-span-6 lg:col-span-3 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header>
+          <span class="font-label text-label-micro uppercase text-on-surface-variant" data-design-text-token="label-micro">CACHE HIT RATE</span>
+        </header>
+        <div>
+          <p class="font-metric text-metric-lg text-on-surface tabular-nums" data-design-text-token="metric-lg">97.4%</p>
+        </div>
+        <footer>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Redis read-through</p>
+        </footer>
+      </article>
+
+      <!-- Tile D: 1x1 Stat — P99 LATENCY -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-6 md:col-span-6 lg:col-span-3 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header>
+          <span class="font-label text-label-micro uppercase text-on-surface-variant" data-design-text-token="label-micro">P99 LATENCY</span>
+        </header>
+        <div>
+          <p class="font-metric text-metric-lg text-on-surface tabular-nums" data-design-text-token="metric-lg">38 ms</p>
+        </div>
+        <footer>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">3,000 rps target</p>
+        </footer>
+      </article>
+
+      <!-- Tile E: 2x1 — TOKEN BUCKET / GET /{code} -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-micro uppercase text-on-surface-variant" data-design-text-token="label-micro">TOKEN BUCKET / GET /{code}</span>
+        </header>
+        <div class="grid grid-cols-40 gap-gutter-xs items-center" style="grid-template-columns: repeat(40, minmax(0, 1fr));" aria-label="Token bucket meter: 28 filled, 1 at limit, 11 empty">
+          <!-- 28 filled black ticks, 1 red tick at the limit, 11 empty outlined ticks -->
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-ink block"></span>
+          <span class="h-6 bg-signal block" title="Limit threshold"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+          <span class="h-6 border border-outline-strong bg-surface block"></span>
+        </div>
+        <footer class="flex items-center justify-between gap-gutter-sm border-t border-hairline pt-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">142 / 200 remaining</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">refill 100/s</span>
+        </footer>
+      </article>
+
+      <!-- Tile F: 2x1 — SLIDING WINDOW / POST /shorten -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 md:col-span-6 lg:col-span-4 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header>
+          <span class="font-label text-label-micro uppercase text-on-surface-variant" data-design-text-token="label-micro">SLIDING WINDOW / POST /shorten</span>
+        </header>
+        <div class="grid grid-cols-10 gap-gutter-xs" aria-label="10 by 6 sliding window request matrix with 3 rejected requests">
+          <!-- Row 1 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span>
+          <!-- Row 2 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-signal block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span>
+          <!-- Row 3 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span>
+          <!-- Row 4 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-signal block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span>
+          <!-- Row 5 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-signal block"></span><span class="h-2.5 bg-ink block"></span>
+          <!-- Row 6 -->
+          <span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span><span class="h-2.5 bg-ink block"></span>
+        </div>
+        <footer class="flex items-center justify-between gap-gutter-sm border-t border-hairline pt-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">30 per minute</span>
+          <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">3 rejected</span>
+        </footer>
+      </article>
+
+      <!-- Tile G: 2x1 — 01 / TRAFFIC -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 lg:col-span-5 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b-2 border-outline-strong">
+          <h2 class="font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">01 / TRAFFIC</h2>
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">
+              <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+              200 / 301
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">
+              <span class="w-2 h-2 bg-signal inline-block" aria-hidden="true"></span>
+              429 RATE LIMITED
+            </span>
+          </div>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+          <!-- 24 hourly bars, baseline only -->
+          <div class="h-28 flex items-end gap-gutter-sm border-b border-outline-strong pb-gutter-xs" aria-label="24-hour request volume bar chart with 429 rate-limit spikes">
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/3 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/3 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-2/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/2 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-3/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-2/3 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full gap-gutter-xs"><span class="w-full bg-signal h-2 block"></span><span class="w-full bg-ink h-3/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-4/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-3/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-5/6 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full gap-gutter-xs"><span class="w-full bg-signal h-3 block"></span><span class="w-full bg-ink h-5/6 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-4/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full gap-gutter-xs"><span class="w-full bg-signal h-4 block"></span><span class="w-full bg-ink h-3/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-3/4 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-5/6 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-4/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-2/3 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full gap-gutter-xs"><span class="w-full bg-signal h-2 block"></span><span class="w-full bg-ink h-3/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/2 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-2/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-2/5 block"></span></div>
+            <div class="flex-1 flex flex-col justify-end h-full"><span class="w-full bg-ink h-1/3 block"></span></div>
+          </div>
+          <div class="flex items-center justify-between font-mono text-mono-xs text-on-surface-variant tabular-nums">
+            <span data-design-text-token="mono-xs">00:00</span>
+            <span data-design-text-token="mono-xs">06:00</span>
+            <span data-design-text-token="mono-xs">12:00</span>
+            <span data-design-text-token="mono-xs">18:00</span>
+            <span data-design-text-token="mono-xs">23:00</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tile I: 1x2 — 03 / TOP LINKS (with cropped poster numeral) -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 lg:col-span-3 lg:row-span-2 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden">
+        <div class="flex flex-col gap-gutter-lg relative z-10">
+          <header class="pb-gutter-sm border-b-2 border-outline-strong">
+            <h2 class="font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">03 / TOP LINKS</h2>
+          </header>
+
+          <ol class="flex flex-col gap-gutter-lg">
+            <li class="flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">01 / Ab3xY9z</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">812k clicks</span>
+              </div>
+              <div class="w-full h-1.5 bg-paper">
+                <span class="block h-1.5 bg-ink w-full"></span>
+              </div>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">02 / promo-2027</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">215k clicks</span>
+              </div>
+              <div class="w-full h-1.5 bg-paper">
+                <span class="block h-1.5 bg-ink w-1/3"></span>
+              </div>
+            </li>
+
+            <li class="flex flex-col gap-gutter-xs">
+              <div class="flex items-baseline justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">03 / k9F2xQa</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">148k clicks</span>
+              </div>
+              <div class="w-full h-1.5 bg-paper">
+                <span class="block h-1.5 bg-ink w-1/5"></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Swiss geometric poster crop of a large red numeral -->
+        <div aria-hidden="true" class="pt-gutter-xl select-none pointer-events-none flex justify-end items-end">
+          <span class="font-metric text-metric-xl text-signal leading-none -mb-gutter-lg -mr-gutter-xs opacity-90">01</span>
+        </div>
+      </article>
+
+      <!-- Tile H: 3x1 — 02 / RECENT LINKS -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="col-span-12 lg:col-span-9 bg-surface border border-hairline rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="pb-gutter-sm border-b-2 border-outline-strong flex items-center justify-between">
+          <h2 class="font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">02 / RECENT LINKS</h2>
+          <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">5 ACTIVE ROUTES</span>
+        </header>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-strong">
+                <th scope="col" class="pb-gutter-sm pr-gutter-md font-label text-label-micro uppercase text-on-surface-variant">
+                  <span data-design-text-token="label-micro">CODE</span>
+                </th>
+                <th scope="col" class="pb-gutter-sm pr-gutter-md font-label text-label-micro uppercase text-on-surface-variant">
+                  <span data-design-text-token="label-micro">DESTINATION</span>
+                </th>
+                <th scope="col" class="pb-gutter-sm pr-gutter-md font-label text-label-micro uppercase text-on-surface-variant">
+                  <span data-design-text-token="label-micro">CLICKS</span>
+                </th>
+                <th scope="col" class="pb-gutter-sm pr-gutter-md font-label text-label-micro uppercase text-on-surface-variant">
+                  <span data-design-text-token="label-micro">STATUS</span>
+                </th>
+                <th scope="col" class="pb-gutter-sm font-label text-label-micro uppercase text-on-surface-variant">
+                  <span data-design-text-token="label-micro">CREATED</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline">
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">Ab3xY9z</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                  <span data-design-text-token="mono-sm">docs.kurz.dev/v2/rate-limits</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-md text-on-surface tabular-nums">
+                  <span data-design-text-token="body-md">812,410</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">
+                    <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+                    ACTIVE
+                  </span>
+                </td>
+                <td class="py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="mono-sm">2h ago</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">promo-2027</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                  <span data-design-text-token="mono-sm">kurz.dev/pricing/enterprise</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-md text-on-surface tabular-nums">
+                  <span data-design-text-token="body-md">214,890</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">
+                    <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+                    ACTIVE
+                  </span>
+                </td>
+                <td class="py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="mono-sm">5h ago</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">k9F2xQa</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                  <span data-design-text-token="mono-sm">github.com/kurz-io/edge-router</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-md text-on-surface tabular-nums">
+                  <span data-design-text-token="body-md">148,320</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">
+                    <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+                    ACTIVE
+                  </span>
+                </td>
+                <td class="py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="mono-sm">1d ago</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-md text-on-surface-variant line-through">
+                  <span data-design-text-token="mono-md">launch-01</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                  <span data-design-text-token="mono-sm">blog.kurz.dev/distributed-buckets</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-md text-on-surface tabular-nums">
+                  <span data-design-text-token="body-md">84,112</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">
+                    <span class="w-2 h-2 bg-signal inline-block" aria-hidden="true"></span>
+                    DISABLED
+                  </span>
+                </td>
+                <td class="py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="mono-sm">3d ago</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-md text-on-surface">
+                  <span data-design-text-token="mono-md">Xz7Lm2p</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">
+                  <span data-design-text-token="mono-sm">status.kurz.dev/shards/eu-west</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-md text-on-surface tabular-nums">
+                  <span data-design-text-token="body-md">25,198</span>
+                </td>
+                <td class="py-gutter-sm pr-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-micro uppercase text-on-surface" data-design-text-token="label-micro">
+                    <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+                    ACTIVE
+                  </span>
+                </td>
+                <td class="py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="mono-sm">6d ago</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Tile J: 3x1 Thin System Strip -->
+      <footer aria-label="System telemetry" class="col-span-12 bg-surface border border-hairline rounded-sm px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm font-mono text-mono-xs text-on-surface uppercase">
+          <span class="w-2 h-2 bg-ink inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="mono-xs">REDIS BREAKER: CLOSED</span>
+        </div>
+        <div class="font-mono text-mono-xs text-on-surface uppercase">
+          <span data-design-text-token="mono-xs">SHARDS: 0 · 1 · 2 ONLINE</span>
+        </div>
+        <div class="font-mono text-mono-xs text-on-surface tabular-nums uppercase">
+          <span data-design-text-token="mono-xs">ANALYTICS QUEUE: 14 / 8192</span>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('shorten-form');
+      var urlInput = document.getElementById('destination-url');
+      var aliasInput = document.getElementById('alias-input');
+      var resultEl = document.getElementById('short-result');
+      var statusEl = document.getElementById('copy-status');
+      var copyBtn = document.getElementById('copy-btn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var alias = aliasInput && aliasInput.value.trim();
+          var code = alias || 'm4R8vKp';
+          if (resultEl) resultEl.textContent = 'krz/' + code;
+          if (statusEl) statusEl.textContent = 'created';
+          if (urlInput) urlInput.value = '';
+          if (aliasInput) aliasInput.value = '';
+        });
+      }
+
+      if (copyBtn && resultEl && statusEl) {
+        copyBtn.addEventListener('click', function () {
+          var text = resultEl.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          statusEl.textContent = 'copied';
+          setTimeout(function () {
+            statusEl.textContent = 'ready';
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
